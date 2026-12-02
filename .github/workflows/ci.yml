@@ -1,0 +1,63 @@
+name: ci
+on: [push, pull_request]
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  KVER: "6.18.62"
+  NV_BUILD: /home/runner/nv-build
+
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests (plain + ASan/UBSan)
+        run: make test
+
+  fuzz:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Packages
+        run: sudo apt-get update -q && sudo apt-get install -y -q clang-18 libclang-rt-18-dev
+      - name: libFuzzer, 5 minutes, seeded from the unit-test sessions
+        run: make fuzz CLANG=clang++-18 FUZZ_SECONDS=300 | tee -a $GITHUB_STEP_SUMMARY
+
+  guest:
+    # The kernel's own NVMe/TCP host against nano-nvmeof (and nvmet-tcp) in a KVM guest.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q flex bison bc libelf-dev libssl-dev cpio qemu-system-x86 busybox-static e2fsprogs
+          sudo chmod 666 /dev/kvm || true
+          ls -l /dev/kvm || true
+      - name: Kernel cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.NV_BUILD }}/k-nvmf/arch/x86/boot/bzImage
+          key: k-nvmf-${{ env.KVER }}-${{ hashFiles('kernel/*.config', 'scripts/build-kernel.sh') }}
+      - name: Build kernel ${{ env.KVER }}
+        run: |
+          [ -f $NV_BUILD/k-nvmf/arch/x86/boot/bzImage ] || scripts/build-kernel.sh 2>&1 | tail -20
+      - name: Guest tools
+        run: scripts/build-tools.sh
+      - name: Run suites
+        run: |
+          scripts/run-guest.sh interop 1024 4
+          scripts/run-guest.sh reconnect 1024 4
+          scripts/run-guest.sh perf 1024 4
+      - name: Results
+        if: always()
+        run: python3 tools/summarize.py results | tee -a $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: results/
