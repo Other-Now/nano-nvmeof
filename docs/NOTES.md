@@ -78,7 +78,7 @@ TRSVCID@32, SUBNQN@256, TRADDR@512).
   **2,050 ms** at 2 s (5 kills each). **0 verify errors** with the file
   backend. The RAM control shows 16 bad blocks, which proves the check works.
 * **Perf vs nvmet-tcp** (same VM, loopback, 2 runs each, noisy laptop):
-  * QD1 4k randread p50 47 µs vs 17 µs (0.33× IOPS).
+  * QD1 4k randread p50 47 vs 17 µs laptop, 38 vs 21 µs CI (say "about 2×").
   * 1 queue: about 30k IOPS flat from QD4 to QD128.
   * 4 queues: 168k IOPS (5.6×), vs nvmet's 112k. The >1 ratios are unexplained.
 * **Unit:** 325 checks, plain and ASan/UBSan. **Fuzz:** 6.63M inputs / 20 min, 0 crashes (ASan+UBSan). Fuzzing found no bug - say so; interop found the real one.
@@ -109,7 +109,7 @@ acknowledged-but-not-flushed data could be lost on *power* loss. Process death
 alone doesn't lose it. That is why I advertise VWC = 1 (volatile write cache):
 the host then sends Flush, and I map Flush to `fdatasync`. ext4 sent 17.
 
-**Why is QD1 3× slower than nvmet?** Per I/O, nvmet runs in softirq/workqueue
+**Why is QD1 ~2× slower than nvmet?** Per I/O, nvmet runs in softirq/workqueue
 on the same CPU. Mine has to wake a user thread blocked in `recv`, plus one
 `recv` and one `send` syscall, plus a copy each way. What I'd try first:
 busy-polling the socket (SO_BUSY_POLL, or spinning on non-blocking recv) for

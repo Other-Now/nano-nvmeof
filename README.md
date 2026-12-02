@@ -112,11 +112,22 @@ completion; see the note below).
 | randwrite 4k | 32 | 1 | 36,411 | 45,698 | 0.80 | 807 / 647 | 1,925 / 1,614 |
 | read 128k | 16 | 1 | 2,794 MB/s | 1,427 MB/s | 1.96 | 586 / 1,212 | 2,474 / 4,612 |
 
+**The same suite on a GitHub Actions runner** (run 46930222899, 4 vCPU KVM
+guest) reproduces the shape:
+* QD1 randread is 22.9k vs 42.5k IOPS (p50 **38 vs 21 µs**).
+* One queue is flat at 28–33k IOPS from QD4 to QD128.
+* 4 queues: **194.6k vs 125.8k**.
+* 128k reads at QD16: 3,274 vs 1,529 MB/s.
+* Reconnect: kill→live median 1,020 ms at a 1 s delay and 2,060 ms at 2 s,
+  with 0 verify errors.
+
+So the QD1 latency penalty is **1.8–2.8×** depending on the machine.
+
 How to read this:
 
 * **QD1 is where user space pays.** Each I/O wakes the target thread and costs a
   `recv` and a `send` syscall. nvmet handles the PDU in softirq/workqueue
-  context on the same CPU. That makes nano about 3× worse at p50 (47 vs 17 µs).
+  context on the same CPU. That makes nano 1.8–2.8× worse at p50 (47 vs 17 µs here, 38 vs 21 µs on CI).
 * **One queue caps at one thread.** With 1 fio job, the host uses 1 NVMe queue,
   which means 1 TCP connection and 1 target thread. nano is flat at about
   30k IOPS from QD4 to QD128; extra depth only adds latency. **4 jobs → 4
