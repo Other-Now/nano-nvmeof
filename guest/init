@@ -1,0 +1,13 @@
+#!/bin/busybox sh
+/bin/busybox --install -s /bin
+export PATH=/bin:/usr/bin:/usr/sbin
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev
+mount -t tmpfs tmp /tmp
+mount -t configfs none /sys/kernel/config
+suite=$(sed -n 's/.*nv\.suite=\([a-z0-9_,-]*\).*/\1/p' /proc/cmdline)
+sh /tests.sh "$suite"
+echo "NV-END"
+sync
+poweroff -f
