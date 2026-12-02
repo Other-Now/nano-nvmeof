@@ -1,0 +1,12 @@
+{"test":"reconnect","n":1,"backend":"file","reconnect_delay":1,"restart_ms":0,"detect_ms":0,"kill_to_live_ms":1050,"state":"live","fio_rc":0,"verify_errors":0,"kernel_io_errors":0}
+{"test":"reconnect","n":2,"backend":"file","reconnect_delay":1,"restart_ms":0,"detect_ms":0,"kill_to_live_ms":1040,"state":"live","fio_rc":0,"verify_errors":0,"kernel_io_errors":0}
+{"test":"reconnect","n":3,"backend":"file","reconnect_delay":1,"restart_ms":0,"detect_ms":0,"kill_to_live_ms":1050,"state":"live","fio_rc":0,"verify_errors":0,"kernel_io_errors":0}
+{"test":"reconnect","n":4,"backend":"file","reconnect_delay":1,"restart_ms":0,"detect_ms":0,"kill_to_live_ms":1060,"state":"live","fio_rc":0,"verify_errors":0,"kernel_io_errors":0}
+{"test":"reconnect","n":5,"backend":"file","reconnect_delay":1,"restart_ms":10,"detect_ms":10,"kill_to_live_ms":1070,"state":"live","fio_rc":0,"verify_errors":0,"kernel_io_errors":0}
+{"test":"reconnect","n":1,"backend":"file","reconnect_delay":2,"restart_ms":0,"detect_ms":10,"kill_to_live_ms":2030,"state":"live","fio_rc":0,"verify_errors":0,"kernel_io_errors":0}
+{"test":"reconnect","n":2,"backend":"file","reconnect_delay":2,"restart_ms":0,"detect_ms":0,"kill_to_live_ms":2020,"state":"live","fio_rc":0,"verify_errors":0,"kernel_io_errors":0}
+{"test":"reconnect","n":3,"backend":"file","reconnect_delay":2,"restart_ms":0,"detect_ms":0,"kill_to_live_ms":2050,"state":"live","fio_rc":0,"verify_errors":0,"kernel_io_errors":0}
+{"test":"reconnect","n":4,"backend":"file","reconnect_delay":2,"restart_ms":0,"detect_ms":10,"kill_to_live_ms":2080,"state":"live","fio_rc":0,"verify_errors":0,"kernel_io_errors":0}
+{"test":"reconnect","n":5,"backend":"file","reconnect_delay":2,"restart_ms":0,"detect_ms":0,"kill_to_live_ms":2060,"state":"live","fio_rc":0,"verify_errors":0,"kernel_io_errors":0}
+{"test":"reconnect","n":1,"backend":"ram","reconnect_delay":1,"restart_ms":10,"detect_ms":10,"kill_to_live_ms":1030,"state":"live","fio_rc":1,"verify_errors":16,"kernel_io_errors":0}
+{"test":"reconnect_done","splats":0}

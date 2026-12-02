@@ -1,0 +1,63 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+Booting from ROM...
+c[?7l[2J
+Discovery Log Number of Records 1, Generation counter 1
+=====Discovery Log Entry 0======
+trtype:  tcp
+adrfam:  ipv4
+subtype: nvme subsystem
+treq:    not specified
+portid:  1
+trsvcid: 4420
+subnqn:  nqn.2026-12.io.github.other-now:nano-nvmeof
+traddr:  127.0.0.1
+eflags:  none
+sectype: none
+NV {"test":"discover","rc":0,"records_for_nqn":1}
+connecting to device: nvme0
+Node                  Generic               SN                   Model                                    Namespace  Usage                      Format           FW Rev  
+--------------------- --------------------- -------------------- ---------------------------------------- ---------- -------------------------- ---------------- --------
+/dev/nvme0n1          /dev/ng0n1            NANO0001             nano-nvmeof                              0x1        268.44  MB / 268.44  MB    512   B +  0 B   0.1     
+NV {"test":"connect","rc":0,"dev":"/dev/nvme0n1","model":"nano-nvmeof","sectors":524288,"hw_queues":4}
+NV {"test":"fs","mkfs_rc":0,"mount_rc":0,"md5_rc":0,"bad_files":0,"copies_matching_source":4}
+  WRITE: bw=1091MiB/s (1144MB/s), 1091MiB/s-1091MiB/s (1144MB/s-1144MB/s), io=192MiB (201MB), run=176-176msec
+
+Disk stats (read/write):
+  nvme0n1: ios=0/3471, sectors=0/337704, merge=0/0, ticks=0/8398, in_queue=8398, util=58.23%
+NV {"test":"fio_verify","rc":0,"verify_errors":0}
+NV {"test":"target_stats","tag":"interop","cmds":10433,"reads":5852,"writes":4528,"r2t_writes":3883,"inline_writes":645,"flushes":17,"errors":1}
+      1 connect: discovery qid=0 sqsize=31 cntlid=1 host=nqn.2014-08.org.nvmexpress:uuid:6e616e6f-2d6e-766d-6500-686f73743031
+      1 connect: nvm qid=0 sqsize=31 cntlid=2 host=nqn.2014-08.org.nvmexpress:uuid:6e616e6f-2d6e-766d-6500-686f73743031
+      1 connect: nvm qid=1 sqsize=127 cntlid=2 host=nqn.2014-08.org.nvmexpress:uuid:6e616e6f-2d6e-766d-6500-686f73743031
+      1 connect: nvm qid=2 sqsize=127 cntlid=2 host=nqn.2014-08.org.nvmexpress:uuid:6e616e6f-2d6e-766d-6500-686f73743031
+      1 connect: nvm qid=3 sqsize=127 cntlid=2 host=nqn.2014-08.org.nvmexpress:uuid:6e616e6f-2d6e-766d-6500-686f73743031
+      1 connect: nvm qid=4 sqsize=127 cntlid=2 host=nqn.2014-08.org.nvmexpress:uuid:6e616e6f-2d6e-766d-6500-686f73743031
+      1 status qid=0 cid=10 opc=0x06 cdw10=0x6 sc=0x4002
+[    0.090675] WARNING: CPU: 0 PID: 0 at arch/x86/mm/pat/set_memory.c:721 __change_page_attr_set_clr+0x10ee/0x1150
+[    0.090680] Modules linked in:
+[    0.090683] CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 6.18.62 #2 PREEMPT(voluntary) 
+[    0.090685] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    0.090687] RIP: 0010:__change_page_attr_set_clr+0x10ee/0x1150
+[    0.090689] Code: 90 48 8b 44 24 18 49 89 e9 4c 89 d2 4c 89 e6 48 c7 c7 88 15 23 ae 4c 89 14 24 4c 8d 80 ff 0f 00 00 48 89 c1 e8 43 c6 00 00 90 <0f> 0b 90 90 4c 8b 14 24 e9 b0 fa ff ff c6 05 bc d0 5d 01 01 90 4c
+[    0.090690] RSP: 0000:ffffffffae403c38 EFLAGS: 00010286
+[    0.090692] RAX: 0000000000000000 RBX: 8000000001200023 RCX: 0000000000000000
+[    0.090694] RDX: 0000000000000000 RSI: ffffffffae403ae0 RDI: 0000000000000001
+[    0.090695] RBP: 0000000000001200 R08: 00000000ffffdfff R09: 0000000000000001
+[    0.090696] R10: 00000000ffffdfff R11: ffffffffae45c900 R12: 8000000000000023
+[    0.090697] R13: ffffffffae575aff R14: 000ffffffffff000 R15: ffffffffae403d58
+[    0.090706] FS:  0000000000000000(0000) GS:ffff9aa50d8d2000(0000) knlGS:0000000000000000
+NV {"test":"interop_done","splats":0}
+[    0.880198] nvme nvme0: new ctrl: NQN "nqn.2014-08.org.nvmexpress.discovery", addr 127.0.0.1:4420, hostnqn: nqn.2014-08.org.nvmexpress:uuid:6e616e6f-2d6e-766d-6500-686f73743031
+[    0.882360] nvme nvme0: Removing ctrl: NQN "nqn.2014-08.org.nvmexpress.discovery"
+[    0.890167] nvme (99) used greatest stack depth: 13024 bytes left
+[    1.093725] nvme nvme0: creating 4 I/O queues.
+[    1.095021] nvme nvme0: mapped 4/0/0 default/read/poll queues.
+[    1.095627] nvme nvme0: new ctrl: NQN "nqn.2026-12.io.github.other-now:nano-nvmeof", addr 127.0.0.1:4420, hostnqn: nqn.2014-08.org.nvmexpress:uuid:6e616e6f-2d6e-766d-6500-686f73743031
+[    1.400680] nvme (121) used greatest stack depth: 12888 bytes left
+[    1.533541] EXT4-fs (nvme0n1): mounted filesystem 307f67a2-854e-4182-be24-c8cc27e7b0c7 r/w with ordered data mode. Quota mode: none.
+[    3.288124] EXT4-fs (nvme0n1): unmounting filesystem 307f67a2-854e-4182-be24-c8cc27e7b0c7.
+[    3.298016] EXT4-fs (nvme0n1): mounted filesystem 307f67a2-854e-4182-be24-c8cc27e7b0c7 r/w with ordered data mode. Quota mode: none.
+[    4.067056] EXT4-fs (nvme0n1): unmounting filesystem 307f67a2-854e-4182-be24-c8cc27e7b0c7.
+[    4.747986] nvme nvme0: Removing ctrl: NQN "nqn.2026-12.io.github.other-now:nano-nvmeof"
+NV-END
+[    6.696967] reboot: Power down

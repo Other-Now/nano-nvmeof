@@ -1,0 +1,2 @@
+{"test":"perf_env","cpus":4,"mem_kb":1000504,"rt":6,"reps":3}
+{"test":"perf_done","splats":0}

@@ -1,0 +1,6 @@
+{"test":"discover","rc":0,"records_for_nqn":1}
+{"test":"connect","rc":0,"dev":"/dev/nvme0n1","model":"nano-nvmeof","sectors":524288,"hw_queues":4}
+{"test":"fs","mkfs_rc":0,"mount_rc":0,"md5_rc":0,"bad_files":0,"copies_matching_source":4}
+{"test":"fio_verify","rc":0,"verify_errors":0}
+{"test":"target_stats","tag":"interop","cmds":10433,"reads":5852,"writes":4528,"r2t_writes":3883,"inline_writes":645,"flushes":17,"errors":1}
+{"test":"interop_done","splats":0}
