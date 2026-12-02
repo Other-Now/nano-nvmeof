@@ -81,7 +81,7 @@ TRSVCID@32, SUBNQN@256, TRADDR@512).
   * QD1 4k randread p50 47 µs vs 17 µs (0.33× IOPS).
   * 1 queue: about 30k IOPS flat from QD4 to QD128.
   * 4 queues: 168k IOPS (5.6×), vs nvmet's 112k. The >1 ratios are unexplained.
-* **Unit:** 325 checks, plain and ASan/UBSan. **Fuzz:** see results/SUMMARY.md.
+* **Unit:** 325 checks, plain and ASan/UBSan. **Fuzz:** 6.63M inputs / 20 min, 0 crashes (ASan+UBSan). Fuzzing found no bug - say so; interop found the real one.
 
 **Do not say:**
 * "faster than the kernel". Single-queue, it's slower, and where it's ahead I

@@ -51,3 +51,6 @@ ok   ram control: verify caught the lost data (16 bad blocks)
 | read 128k | 16 | 1 | 22,350 | 11,411 | 1.96 | 586 | 1212 | 2474 | 4612 | 2794 | 1427 | 2/2 |
 ok   perf.jsonl: kernel splats=0
 ok   reconnect.jsonl: kernel splats=0
+
+## fuzz (libFuzzer + ASan + UBSan, clang 20, local WSL2)
+6,626,160 inputs in 1,201 s (5,517/s), 0 crashes, corpus 389 (16 seeds from unit tests), peak RSS 437 MB

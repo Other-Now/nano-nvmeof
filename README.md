@@ -135,8 +135,10 @@ How to read this:
 
 `fuzz/fuzz_queue.cpp` runs libFuzzer with ASan and UBSan. Two connections
 (admin and I/O) share one target, the feed size is chosen by the fuzzer, and
-the seeds are the unit-test sessions. The run length and crash count are in
-`results/SUMMARY.md`, and CI fuzzes for 5 minutes on every push.
+the seeds are the unit-test sessions. Local run: **6,626,160 inputs in
+20 minutes (5.5k/s), 0 crashes, 0 sanitizer reports**; the corpus grew from 16
+seeds to 389. Fuzzing found no bugs (interop found the real one). CI fuzzes
+5 more minutes on every push.
 
 ### Unit tests
 
